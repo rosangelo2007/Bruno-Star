@@ -1,0 +1,16 @@
+{
+  "name": "bruno-star",
+  "version": "1.0.0",
+  "description": "Jogo de nave espacial Bruno Star",
+  "main": "index.html",
+  "scripts": {
+    "build-apk": "echo Para gerar o APK, siga as instruções no README.md"
+  },
+  "keywords": [
+    "game",
+    "pwa",
+    "spaceship"
+  ],
+  "author": "",
+  "license": "MIT"
+}

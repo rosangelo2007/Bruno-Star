@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#000033">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icons/icon-512x512.svg">
+    <link rel="apple-touch-icon" href="icons/icon-512x512.svg">
+    <title>Bruno Star</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="menu-screen" id="menu-screen">
+            <h1>BRUNO STAR</h1>
+            <button id="start-button">INICIAR JOGO</button>
+            <p>Use as setas para mover e ESPAÇO para atirar</p>
+        </div>
+        
+        <div class="game-screen" id="game-screen">
+            <canvas id="game-canvas"></canvas>
+            <div class="game-ui">
+                <div class="score">Pontuação: <span id="score">0</span></div>
+                <div class="lives">Vidas: <span id="lives">3</span></div>
+            </div>
+        </div>
+        
+        <div class="game-over-screen" id="game-over-screen">
+            <h2>GAME OVER</h2>
+            <p>Sua pontuação: <span id="final-score">0</span></p>
+            <button id="restart-button">JOGAR NOVAMENTE</button>
+        </div>
+    </div>
+
+    <script src="sounds/audio.js"></script>
+    <script src="game.js"></script>
+    <script>
+        // Registrar o Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registrado com sucesso:', registration);
+                    })
+                    .catch(error => {
+                        console.log('Falha ao registrar o Service Worker:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
